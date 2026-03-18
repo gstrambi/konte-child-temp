@@ -1,0 +1,380 @@
+html, body {
+    background-color: #fff;
+}
+
+.light {
+	background-color: #fff;
+}
+
+.site-footer.light {
+	border-top: 1px solid #fff;
+}
+
+.counter {
+	background: #000;
+}
+
+.site-header.transparent.transparent-hover.text-dark:hover {
+	background: #fff;
+}
+
+.hamburger-menu .hamburger-box .hamburger-inner {
+	background: #000;
+}
+
+/* PRODUCT ON CATALOG PAGE */
+/* START ----------------- */
+/* >buttons wrapper */
+ul.products li.product .product-inner .buttons{
+	position: relative;
+	left: 0px;
+	right: 0px;
+	min-height: 0px;
+	height: 0px;
+	margin-bottom: 0px
+}
+/* >buttons wrapper on product-inner hover */
+ul.products li.product .product-inner:hover .buttons{
+	position: relative;
+	left: 0px;
+	right: 0px;
+    min-height: 30px;
+    margin-top: 20px
+	/* margin-bottom: 10px */
+}
+/* >quantity field */
+.woocommerce .product-inner .quantity {
+    padding-top: 7px;
+    display: inline-block;
+    vertical-align: top;
+    border: 1px solid #cdcfd0;
+    transition: 0.4s;
+    width: 60%;
+    text-align: center;
+    height: 55px;
+}
+/* >remove padding for +/- in quantity field (only for product inner in product catalog) */
+.woocommerce .product-inner .quantity .qty-button {
+    padding: 0px
+}
+/* hide label because is not set */
+.woocommerce .product-inner .quantity .screen-reader-text {
+    display: none;
+}
+/* >cart button in inner-product */
+.woocommerce .product-inner button {
+    display: inline-block;
+    vertical-align: top;
+	width: 35%;
+    /* margin-top: 10px !important; */
+    height: 55px;
+    padding: 0px 10px
+}
+/* >moving whislist icon to the top */
+ul.products li.product .button:nth-child(2) {
+    display: block;
+    position: absolute;
+    top: calc(-35vh - 30px);
+    right: 0px;
+    /* margin-top: 10px !important; */
+}
+
+ul.products li.product .product-summary {
+    text-align: center;
+}
+
+ul.products li.product .product-summary p {
+    font-size: 1rem;
+    margin: 6px auto;
+}
+
+/* END ------------------- */
+/* PRODUCT ON CATALOG PAGE */
+
+
+/* PRODUCT PAGE */
+/* START ----------------- */
+/* >hide description */
+.woocommerce div.product .woocommerce-tabs {
+    display: none;
+}
+
+/* >hide whishlist label from button in product page */
+.woocommerce div.product .add-to-wishlist-button .button-text {
+    display: none;
+}
+
+/* >hide share label */
+.woocommerce div.product .product-share .sharing-icon {
+    display: none !important;
+}
+
+/* >full screen bottle in product page */
+.woocommerce-product-gallery .woocommerce-product-gallery__image img {
+    display: block;
+    max-height: 80vh;
+    width: auto;
+    margin: auto;
+}
+
+/* >product image */
+.woocommerce div.product.layout-v6 .woocommerce-product-gallery .wp-post-image {
+	max-height: 80vh;
+	width: auto;
+	margin: auto;
+}
+
+.woocommerce-product-details__short-description a {
+    display: inline-block;
+    background-color: #000;
+    padding: 6px 10px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.woocommerce-product-details__description {
+    display: none;
+}
+
+.woocommerce div.product .quantity {
+    align-items: center;
+}
+
+.swiper-wrapper {
+    height: auto;
+}
+
+/* END ------------------- */
+/* PRODUCT PAGE */
+
+/* FIXING BUTTONS COLORS */
+.woocommerce div.product .single_add_to_cart_button, .button {
+	background: #000;
+	color: #fff;
+}
+
+.cart-collaterals .checkout-button {
+	color: #fff;
+}
+
+/* HIDE COLUMNS SWITCHER */
+.products-toolbar.layout-v4 .columns-switcher {
+	display: none;
+}
+
+/* RESIZE PRODUCT IMAGE */
+ul.products li.product .product-thumbnail img {
+    display: block;
+    width: auto;
+    height: auto;
+    text-align: center;
+    margin: auto;
+    max-height: 35vh;
+}
+
+/* RESIZE LOGO ON MOBILE */
+.header-mobile .site-branding img {
+	width: 130px;
+	margin-top: 5px;
+}
+
+/* HIDE "close" AFTER MENU HAMBURGER WHEN OPEN */
+.hamburger-menu.active .menu-text {
+	display: none;
+}
+
+
+a.added_to_cart.wc-forward {
+	width: 100%;
+	text-align: center;
+	margin-top: 20px;
+	display: block;
+}
+
+
+/* HIDE COLUMN SWITCHER */
+.products-tools .columns-switcher .column-seletor {
+    display: none !important;
+}
+
+.products-toolbar .woocommerce-ordering {
+    display: none !important;
+}
+
+.products-toolbar .products-filter-toggle {
+    display: none !important;
+}
+
+.products-toolbar .columns-switcher, .products-toolbar .products-filter-toggle {
+    display: none !important;
+}
+
+/* Error messages in cart min-height */
+.widget_shopping_cart_content .woocommerce-message, .widget_shopping_cart_content .woocommerce-info, .widget_shopping_cart_content .woocommerce-error {
+    min-height: 80px !important;
+    margin-bottom: 10px;
+}
+
+
+@media (max-width: 1100px) {
+    ul.products li.product .product-thumbnail img {
+        width: 100%;
+        height: auto;
+    }
+    
+	.woocommerce div.product .single_add_to_cart_button, .button {
+		display: block;
+		width: 100%;
+	}
+}
+
+@media (max-width: 991px) {
+    .woocommerce div.product .woocommerce-product-gallery img {
+        width: auto !important;
+        height: 80vh !important;
+    }
+
+    .products-toolbar .products-tabs, .products-toolbar .products-tabs{
+        display: block;
+    }
+}
+
+@media (max-width: 828px) {
+    /* FIX CHECKOUT FIELDS ON NEW LINE */
+    /* | #START */
+	form.edit-account .form-row-last {
+		margin-left: 195px;
+        padding-left: 0px;
+        width: calc(100% - 195px);
+	}
+	
+	form.edit-account .form-row-first{
+		width: 100%;
+		padding-right: 0px;
+    }
+    /* | #END */
+}
+
+
+
+@media (max-width: 767px) {
+    .products-toolbar .products-tabs, .products-toolbar .products-tabs{
+        display: block !important;
+    }
+
+    /* WHISLIST ICON MOVE TO TOP */
+    ul.products li.product .button:nth-child(2) {
+        text-align: right;
+        margin-top: 10px;
+        top: calc(-100vw * 3/4);
+    }
+    
+    /* FIX FORM FIELDS */
+    /* | #START */
+	form.edit-account .form-row-last {
+		margin-left: 0px;
+        padding-left: 0px;
+        width: 100%;
+	}
+	
+	form.edit-account .form-row-first{
+		width: 100%;
+		padding-right: 0px;
+    }
+    /* | #END */
+	
+}
+
+/* CHANGE INPUT BACKGOURND AND BORDER-BOTTOM */
+input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"], input[type="number"], input[type="tel"], input[type="range"], input[type="date"], input[type="month"], input[type="week"], input[type="time"], input[type="datetime"], input[type="datetime-local"], input[type="color"], textarea {
+	background: transparent;
+	border-bottom: 2px solid #d0c8bf;
+}
+
+/* correct label input username and password */
+.woocommerce-account-login form.register label, .woocommerce-account-login form.login label, .woocommerce-account-login form.lost_reset_password label {
+    font-size: 0.875rem;
+    color: #161619;
+    transform: translateY(10px);
+}
+
+
+
+.page_esperienze ul.products li.product .product-summary > *:not(.woocommerce-loop-product__title, .product-short-description) {
+    display: none !important;
+}
+
+ul.products li.product .woocommerce-loop-product__title {
+    font-size: 1.5rem;
+}
+
+#popup-woocommerce-login-form-container {
+    position: fixed;
+    z-index: 999;
+    padding: 3rem;
+    top: 50%;
+    left: 50%;
+    min-width: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+}
+
+#popup-woocommerce-login-form-container .auth-switcher {
+    margin-bottom: 1rem;
+}
+
+#popup-woocommerce-login-form-container .auth-switcher button {
+    padding: 0 20px;
+    line-height: 35px;
+}
+
+.backshadow {
+    background-color: #000;
+    opacity: .5;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    position: fixed;
+}
+@media (max-width: 768px) {
+    #popup-woocommerce-login-form-container {
+        width: 90%;
+    }
+
+    #popup-woocommerce-login-form-container {
+        position: absolute;
+    }
+
+    #popup-woocommerce-login-form-container h3 {
+        font-size: 1.2rem;
+    }
+
+}
+
+#popup-woocommerce-login-form-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+#popup-woocommerce-login-form-container p,
+#popup-woocommerce-login-form-container input {
+    width: 100%;
+}
+
+#popup-woocommerce-login-form-container .form-row-last {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+#popup-woocommerce-login-form-container .form-row-first {
+    margin-right: 0;
+    padding-right: 0;
+}
+
+.product_cat-esperienze .woocommerce-breadcrumb,
+.product_cat-esperienze .product_meta,
+.yith-wcbk-form-section-duration--no-field {
+    display: none !important;
+}

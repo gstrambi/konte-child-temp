@@ -1,0 +1,74 @@
+<?php
+/**
+ * Product quantity inputs
+ *
+ * This template can be overridden by copying it to yourtheme/woocommerce/global/quantity-input.php.
+ *
+ * HOWEVER, on occasion WooCommerce will need to update template files and you
+ * (the theme developer) will need to copy the new files to your theme to
+ * maintain compatibility. We try to do this as little as possible, but it does
+ * happen. When this occurs the version of the template file will be bumped and
+ * the readme will list any important changes.
+ *
+ * @see     https://docs.woocommerce.com/document/template-structure/
+ * @package WooCommerce/Templates
+ * @version 4.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+if ( $max_value && $min_value === $max_value ) {
+	?>
+	<div class="quantity hidden">
+		<input type="hidden" id="<?php echo esc_attr( $input_id ); ?>" class="qty" name="<?php echo esc_attr( $input_name ); ?>" value="<?php echo esc_attr( $min_value ); ?>" />
+	</div>
+	<?php
+} else {
+	/* translators: %s: Quantity. */
+
+	if(!is_cart()) {
+		$term = get_the_terms( get_the_ID(), 'product_cat' )[0];
+		$product_cat_slug = $term->slug;
+		
+		if( $product_cat_slug == 'bag-in-box' ) {
+			if( ICL_LANGUAGE_CODE=='en' ) {
+				$label = esc_html__( 'Pezzi', 'konte' );
+			} else {
+				$label = esc_html__( 'Items', 'konte' );
+			}
+		} else if( $product_cat_slug == 'confezioni-regalo' ) {
+			$label = esc_html__( 'Confezioni', 'konte' );
+		} else {
+			if( ICL_LANGUAGE_CODE=='en' ) {
+				$label = esc_html__( 'Bottles', 'konte' );
+			} else {
+				$label = esc_html__( 'Bottiglie', 'konte' );
+			}
+		}
+	}
+	?>
+	
+	<div class="quantity">
+		<?php do_action( 'woocommerce_before_quantity_input_field' ); ?>
+		<?php if(!is_cart()) : ?>
+			<label class="screen-reader-text" for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_attr( $label ); ?></label>
+		<?php endif; ?>
+		<?php konte_svg_icon( array( 'icon' => 'minus', 'class' => 'qty-button decrease' ) ) ?>
+		<input
+			type="number"
+			id="<?php echo esc_attr( $input_id ); ?>"
+			class="<?php echo esc_attr( join( ' ', (array) $classes ) ); ?>"
+			step="<?php echo esc_attr( $step ); ?>"
+			min="<?php echo esc_attr( $min_value ); ?>"
+			max="<?php echo esc_attr( 0 < $max_value ? $max_value : '' ); ?>"
+			name="<?php echo esc_attr( $input_name ); ?>"
+			value="<?php echo esc_attr( $input_value ); ?>"
+			title="<?php echo esc_attr_x( 'Qty', 'Product quantity input tooltip', 'woocommerce' ); ?>"
+			size="4"
+			placeholder="<?php echo esc_attr( $placeholder ); ?>"
+			inputmode="<?php echo esc_attr( $inputmode ); ?>" />
+		<?php konte_svg_icon( array( 'icon' => 'plus', 'class' => 'qty-button increase' ) ) ?>
+		<?php do_action( 'woocommerce_after_quantity_input_field' ); ?>
+	</div>
+	<?php
+}
